@@ -3,11 +3,9 @@
 import React, { useState, useMemo } from "react";
 import Header from "@/components/Header";
 import ProjectCard from "@/components/ProjectCard";
-import ProjectModal from "@/components/ProjectModal";
 
 export default function AllProjectsClient({ allProjects = [] }) {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedProject, setSelectedProject] = useState(null);
 
   const categories = useMemo(() => {
     const unique = [
@@ -43,11 +41,7 @@ export default function AllProjectsClient({ allProjects = [] }) {
 
         <div className="divide-y divide-card-border *:py-12 *:first:pt-0">
           {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onClick={setSelectedProject}
-            />
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
 
@@ -55,12 +49,6 @@ export default function AllProjectsClient({ allProjects = [] }) {
           <p className="text-neutral-lighter">No projects in this category.</p>
         )}
       </main>
-
-      <ProjectModal
-        project={selectedProject}
-        isOpen={!!selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </>
   );
 }

@@ -1,22 +1,50 @@
 @import "tailwindcss";
 
-/* Token names are unchanged so existing components pick up the new look. */
+/* Colours for each theme. Edit them here. */
+:root {
+  color-scheme: light;
+  --background: #e3e6e4;
+  --foreground: #181b1d;
+  --accent: #1d46c4;
+  --accent-hover: #17389d;
+  --accent-active: #112a76;
+  --neutral-darkest: #e3e6e4;
+  --neutral-dark: #d8dcda;
+  --neutral-medium: #b6bdbc;
+  --neutral-light: #353c40;
+  --neutral-lighter: #454d52;
+  --card-border: #bcc3c1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #181b1d;
+  --foreground: #e1e4e3;
+  --accent: #93adff;
+  --accent-hover: #b6c8ff;
+  --accent-active: #d3deff;
+  --neutral-darkest: #181b1d;
+  --neutral-dark: #23272a;
+  --neutral-medium: #3d4448;
+  --neutral-light: #c6ccce;
+  --neutral-lighter: #9ea7ab;
+  --card-border: #343a3e;
+}
+
+/* Token names are unchanged so components pick up whichever theme is active. */
 @theme inline {
-  --color-background: #eef0ef;
-  --color-foreground: #181b1d;
-
-  --color-accent: #1d46c4;
-  --color-accent-hover: #17389d;
-  --color-accent-active: #112a76;
-
-  --color-neutral-darkest: #eef0ef;
-  --color-neutral-dark: #e3e6e5;
-  --color-neutral-medium: #c3c9c8;
-  --color-neutral-light: #353c40;
-  --color-neutral-lighter: #4a5257;
-
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-neutral-darkest: var(--neutral-darkest);
+  --color-neutral-dark: var(--neutral-dark);
+  --color-neutral-medium: var(--neutral-medium);
+  --color-neutral-light: var(--neutral-light);
+  --color-neutral-lighter: var(--neutral-lighter);
+  --color-card-border: var(--card-border);
   --color-card-background: transparent;
-  --color-card-border: #c3c9c8;
 
   --font-sans: var(--font-schibsted), sans-serif;
 }
@@ -30,8 +58,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #scroll-root {
-    scroll-behavior: auto;
+  html {
+    scroll-behavior: auto !important;
   }
 }
 

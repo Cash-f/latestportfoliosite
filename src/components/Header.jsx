@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 const linkClass =
-  "py-2 text-accent underline underline-offset-4 hover:text-foreground";
+  "py-2 text-[15px] font-medium text-neutral-lighter underline-offset-8 hover:text-foreground hover:underline";
 
 const Header = () => {
   return (
@@ -30,6 +31,7 @@ const Header = () => {
           >
             CV
           </a>
+          <ThemeToggle className={`${linkClass} cursor-pointer`} />
         </nav>
       </div>
     </header>

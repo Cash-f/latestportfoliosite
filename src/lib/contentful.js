@@ -5,6 +5,16 @@ const client = createClient({
   accessToken: process.env.CONTENTFUL_ACCESS_TOKEN,
 });
 
+const fileUrl = (asset) =>
+  asset?.fields?.file?.url ? `https:${asset.fields.file.url}` : null;
+
+// "Cel Shader Development" becomes "cel-shader-development"
+const slugify = (text = "") =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 export const fetchProjects = async () => {
   try {
     const response = await client.getEntries({ content_type: "project" });
@@ -12,27 +22,20 @@ export const fetchProjects = async () => {
     return response.items.map((item) => {
       const f = item.fields;
 
-      console.log(f.title, Object.keys(f), f.shortDescription);
-
       return {
         id: item.sys.id,
+        slug: slugify(f.title) || item.sys.id,
         title: f.title,
         role: f.role,
         category: f.category,
         tech: f.tech || [],
 
-        imageUrl: f.image?.fields?.file?.url
-          ? `https:${f.image.fields.file.url}`
-          : "/placeholder.png",
+        imageUrl: fileUrl(f.image) || "/placeholder.png",
 
-        image2Url: f.image2?.fields?.file?.url
-          ? `https:${f.image2.fields.file.url}`
-          : null,
+        image2Url: fileUrl(f.image2),
         image2Subtitle: f.image2Subtitle || null,
 
-        image3Url: f.image3?.fields?.file?.url
-          ? `https:${f.image3.fields.file.url}`
-          : null,
+        image3Url: fileUrl(f.image3),
         image3Subtitle: f.image3Subtitle || null,
 
         longDescription: f.longDescription,

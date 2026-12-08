@@ -15,7 +15,7 @@ const timeline = [
   },
   {
     year: "2023",
-    text: "Begun learning more about game development and building knowledge in basic programming.",
+    text: "Began learning more about game development and building knowledge in programming.",
   },
   {
     year: "2022",

@@ -1,8 +1,9 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 // A row when there is room, stacked when the column is narrow.
-const ProjectCard = ({ project, onClick }) => {
+const ProjectCard = ({ project }) => {
   // Uses shortDescription if there is one, otherwise the first sentence of the long one.
   const summary =
     project.shortDescription ||
@@ -26,13 +27,12 @@ const ProjectCard = ({ project, onClick }) => {
       <div className="flex-[2_1_240px]">
         <h3 className="text-2xl font-bold leading-tight">
           {/* The ::after stretches the click area over the whole row */}
-          <button
-            type="button"
-            onClick={() => onClick(project)}
-            className="cursor-pointer text-left underline-offset-4 after:absolute after:inset-0 group-hover:underline focus-visible:underline"
+          <Link
+            href={`/projects/${project.slug}`}
+            className="underline-offset-4 after:absolute after:inset-0 group-hover:underline focus-visible:underline"
           >
             {project.title}
-          </button>
+          </Link>
         </h3>
         {summary && <p className="mt-3 line-clamp-3">{summary}</p>}
         {project.tech?.length > 0 && (

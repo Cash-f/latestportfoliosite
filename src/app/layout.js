@@ -14,18 +14,27 @@ export const metadata = {
     "Shaders, procedural tools and scene optimisation in Unreal Engine 5.",
 };
 
+const themeScript = `
+  let theme;
+  try { theme = localStorage.getItem("theme"); } catch {}
+  if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = theme;
+`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-GB" className={schibsted.variable}>
+    <html
+      lang="en-GB"
+      className={`${schibsted.variable} scroll-smooth`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Sets the theme before first paint, so there is no white flash */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="antialiased bg-background text-foreground font-sans">
-        <div
-          id="scroll-root"
-          className="h-dvh w-full overflow-x-hidden overflow-y-auto scroll-smooth"
-        >
-          {children}
-        </div>
-
-        <div id="modal-root" />
+        {children}
         <Analytics />
       </body>
     </html>
