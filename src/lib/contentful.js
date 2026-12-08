@@ -10,12 +10,9 @@ export const fetchProjects = async () => {
     const response = await client.getEntries({ content_type: "project" });
 
     return response.items.map((item) => {
-      const f = item.fields; // Shortcut to save typing
+      const f = item.fields;
 
-      console.log(`Checking ${f.title}:`, {
-        rawImage2Subtitle: f.image2Subtitle,
-        rawImage3Subtitle: f.image3Subtitle,
-      });
+      console.log(f.title, Object.keys(f), f.shortDescription);
 
       return {
         id: item.sys.id,
@@ -24,27 +21,23 @@ export const fetchProjects = async () => {
         category: f.category,
         tech: f.tech || [],
 
-        // Main Thumbnail
         imageUrl: f.image?.fields?.file?.url
           ? `https:${f.image.fields.file.url}`
           : "/placeholder.png",
 
-        // Secondary Images (Matching your schema exactly)
         image2Url: f.image2?.fields?.file?.url
           ? `https:${f.image2.fields.file.url}`
           : null,
-        // NEW: Pulling the subtitle for Image 2
         image2Subtitle: f.image2Subtitle || null,
 
         image3Url: f.image3?.fields?.file?.url
           ? `https:${f.image3.fields.file.url}`
           : null,
-        // NEW: Pulling the subtitle for Image 3
         image3Subtitle: f.image3Subtitle || null,
 
         longDescription: f.longDescription,
+        shortDescription: f.shortDescription || null,
 
-        // Improved Features logic: handles both arrays and strings safely
         features: f.features
           ? Array.isArray(f.features)
             ? f.features
@@ -53,7 +46,6 @@ export const fetchProjects = async () => {
 
         challenges: f.challenges,
 
-        // Ensure Links JSON is passed through correctly
         links: f.links || null,
       };
     });

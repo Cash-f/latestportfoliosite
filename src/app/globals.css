@@ -1,275 +1,43 @@
 @import "tailwindcss";
 
-@theme {
-  --color-background: #0a0a0a;
-  --color-foreground: #ededed;
+/* Token names are unchanged so existing components pick up the new look. */
+@theme inline {
+  --color-background: #eef0ef;
+  --color-foreground: #181b1d;
 
-  --color-accent: #f97316;
-  --color-accent-hover: #ea580c;
-  --color-accent-active: #c2410c;
+  --color-accent: #1d46c4;
+  --color-accent-hover: #17389d;
+  --color-accent-active: #112a76;
 
-  --color-neutral-darkest: #000000;
-  --color-neutral-dark: #171717;
-  --color-neutral-medium: #374151;
-  --color-neutral-light: #d1d5db;
-  --color-neutral-lighter: #9ca3af;
+  --color-neutral-darkest: #eef0ef;
+  --color-neutral-dark: #e3e6e5;
+  --color-neutral-medium: #c3c9c8;
+  --color-neutral-light: #353c40;
+  --color-neutral-lighter: #4a5257;
 
-  --color-card-background: var(--color-neutral-dark);
-  --color-card-border: transparent;
+  --color-card-background: transparent;
+  --color-card-border: #c3c9c8;
 
-  --font-family-sans: var(--font-montserrat-static);
-  --font-family-mono: var(--font-geist-mono-static);
-  --font-family-serif: var(--font-playfair-static);
-}
-
-:root {
-  --font-montserrat-static: var(--font-montserrat);
-  --font-geist-mono-static: var(--font-geist-mono);
-  --font-playfair-static: var(--font-playfair);
-
-  --grid-color: rgba(249, 115, 22, 0.05);
-  --noise-opacity: 0.07;
-  --grid-size: 40px;
-  --grid-thickness: 1px;
-  --accent-rgb: 249, 115, 22;
+  --font-sans: var(--font-schibsted), sans-serif;
 }
 
 @layer utilities {
-  .font-playfair {
-    font-family: var(--font-playfair);
-  }
-
+  /* Temporary aliases until the components stop using these class names */
+  .font-playfair,
   .font-montserrat {
-    font-family: var(--font-montserrat);
-  }
-
-  .font-geist-sans {
-    font-family: var(--font-geist-sans);
-  }
-
-  .font-geist-mono {
-    font-family: var(--font-geist-mono);
-  }
-
-  .grid-background {
-    background-image:
-      linear-gradient(
-        to right,
-        var(--grid-color) var(--grid-thickness),
-        transparent var(--grid-thickness)
-      ),
-      linear-gradient(
-        to bottom,
-        var(--grid-color) var(--grid-thickness),
-        transparent var(--grid-thickness)
-      );
-    background-size: var(--grid-size) var(--grid-size);
-  }
-
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: var(--noise-opacity);
-
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-
-    background-size: 180px 180px;
-  }
-
-  @keyframes flash {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
-  }
-
-  .animate-flash {
-    animation: flash 1.5s infinite alternate;
-  }
-}
-
-@keyframes scroll-line {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(200%);
-  }
-}
-
-.animate-scroll-line {
-  animation: scroll-line 1.8s ease-in-out infinite;
-}
-
-.ambient-background {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Shared glow properties */
-.ambient-glow {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(110px);
-  will-change: transform;
-}
-
-/* Primary orange light */
-.ambient-glow-one {
-  width: 65vw;
-  height: 65vw;
-  max-width: 900px;
-  max-height: 900px;
-
-  background: radial-gradient(
-    circle,
-    rgba(249, 115, 22, 0.055) 0%,
-    rgba(249, 115, 22, 0.018) 40%,
-    transparent 70%
-  );
-
-  top: -35%;
-  left: 5%;
-
-  animation: ambient-drift-one 38s ease-in-out infinite alternate;
-}
-
-/* Secondary, weaker light */
-.ambient-glow-two {
-  width: 55vw;
-  height: 55vw;
-  max-width: 750px;
-  max-height: 750px;
-
-  background: radial-gradient(
-    circle,
-    rgba(249, 115, 22, 0.035) 0%,
-    rgba(249, 115, 22, 0.01) 45%,
-    transparent 70%
-  );
-
-  top: 25%;
-  right: -25%;
-
-  animation: ambient-drift-two 46s ease-in-out infinite alternate;
-}
-
-/* Subtle lower ambient light */
-.ambient-glow-three {
-  width: 60vw;
-  height: 60vw;
-  max-width: 800px;
-  max-height: 800px;
-
-  background: radial-gradient(
-    circle,
-    rgba(249, 115, 22, 0.025) 0%,
-    transparent 65%
-  );
-
-  bottom: -45%;
-  left: 20%;
-
-  animation: ambient-drift-three 52s ease-in-out infinite alternate;
-}
-
-/* Independent movement patterns */
-@keyframes ambient-drift-one {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(12vw, 8vh) scale(1.15);
-  }
-  100% {
-    transform: translate(5vw, 18vh) scale(0.95);
-  }
-}
-
-@keyframes ambient-drift-two {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-12vw, -10vh) scale(1.2);
-  }
-  100% {
-    transform: translate(-5vw, 8vh) scale(0.9);
-  }
-}
-
-@keyframes ambient-drift-three {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(10vw, -12vh) scale(1.1);
-  }
-  100% {
-    transform: translate(-8vw, -5vh) scale(1.2);
+    font-family: var(--font-schibsted), sans-serif;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-glow {
-    animation: none;
+  #scroll-root {
+    scroll-behavior: auto;
   }
 }
 
-.grid-background-fade {
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
-}
-
-/* le fancier scrollbar */
-
-::-webkit-scrollbar {
-  width: 16px; /* Adjust based on your 4px border + desired thumb width */
-  height: 16px; /* For horizontal scrollbars */
-  background-color: transparent; /* Optional: makes the track invisible */
-}
-
-::-webkit-scrollbar-thumb {
-  background-image: linear-gradient(
-    180deg,
-    transparent,
-    var(--color-accent) 30%,
-    var(--color-accent) 70%,
-    transparent
-  );
-  border-radius: 999px;
-  border: 4px solid transparent;
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-thumb:horizontal {
-  background-image: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-accent) 30%,
-    var(--color-accent) 70%,
-    transparent
-  );
-}
-
-/* Firefox only: flat colour is the best it can do */
-@supports (-moz-appearance: none) {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-accent) transparent;
-  }
+/* Square corners everywhere, including rounded-full and inline styles */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
 }

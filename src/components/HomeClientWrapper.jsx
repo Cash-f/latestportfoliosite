@@ -1,45 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
-import Proficiency from "@/components/Proficiency";
 
-/*
-  Each section is sized and snapped HERE, so it behaves the same whether a
-  component has its own min-h-screen or not. Duplicate classes are harmless.
-  This is your original snapping setup, just with the sections reordered.
-*/
 export default function HomeClientWrapper({ allProjects = [] }) {
-  const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
-
-  const handleProjectModalToggle = (isOpen) => {
-    setIsProjectModalOpen(isOpen);
-  };
-
   return (
     <main>
-      <Header hideOnModal={isProjectModalOpen} />
+      <Header />
 
-      <Hero
-        className="min-h-screen snap-start flex flex-col md:flex-row items-center justify-center"
-        onModalToggle={handleProjectModalToggle}
-      />
+      <div className="mx-auto max-w-[1120px] px-6">
+        <Hero className="py-20" />
 
-      <Features
-        className="min-h-screen snap-start scroll-mb-24 flex flex-col justify-center"
-        onModalToggle={handleProjectModalToggle}
-        allProjects={allProjects}
-      />
+        <Features className="scroll-mt-24 pb-24" allProjects={allProjects} />
 
-      <Proficiency className="min-h-screen snap-start flex flex-col justify-center" />
+        <About className="scroll-mt-24 border-t border-card-border py-14" />
 
-      <About className="min-h-screen snap-start flex flex-col pt-42 pb-12" />
-
-      <Contact className="min-h-screen snap-start flex flex-col justify-center" />
+        <Contact className="scroll-mt-24 border-t border-card-border py-14" />
+      </div>
     </main>
   );
 }

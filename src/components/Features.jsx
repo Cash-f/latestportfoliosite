@@ -5,7 +5,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
-import SectionTitleAnimated from "./SectionTitleAnimated";
 
 export default function Features({
   className = "",
@@ -16,12 +15,12 @@ export default function Features({
 
   const handleOpenModal = (project) => {
     setSelectedProject(project);
-    if (onModalToggle) onModalToggle(true);
+    onModalToggle?.(true);
   };
 
   const handleCloseModal = () => {
     setSelectedProject(null);
-    if (onModalToggle) onModalToggle(false);
+    onModalToggle?.(false);
   };
 
   // Prefer projects flagged `featured: true`; fall back to the first 3
@@ -30,67 +29,27 @@ export default function Features({
   const featuredProjects = (flagged.length ? flagged : allProjects).slice(0, 3);
 
   return (
-    <section
-      id="work"
-      className={`relative min-h-screen flex flex-col justify-center py-20 ${className}`}
-    >
-      <div className="container mx-auto px-8">
-        <SectionTitleAnimated colorClass="text-accent">
-          Featured Projects
-        </SectionTitleAnimated>
-        <p className="text-center text-neutral-light max-w-2xl mx-auto -mt-8 mb-12">
-          A selection of my latest projects.
-        </p>
+    <section id="work" className={className}>
+      <h2 className="sr-only">Selected work</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onClick={() => handleOpenModal(project)}
-            />
-          ))}
-        </div>
-
-        <div className="flex justify-center mt-16">
-          <Link
-            href="/all-projects"
-            className="bg-accent hover:bg-accent-hover text-foreground font-bold py-3 px-8 rounded-md transition-colors duration-300 shadow-lg"
-          >
-            View Full Project Archive
-          </Link>
-        </div>
+      <div className="divide-y divide-card-border *:py-12 *:first:pt-0">
+        {featuredProjects.map((project) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            onClick={handleOpenModal}
+          />
+        ))}
       </div>
 
-      <a
-        href="#proficiency"
-        aria-label="Scroll to Toolkit section"
-        className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2
-    flex-col items-center gap-3 group text-neutral-lighter/50
-    hover:text-accent transition-colors duration-500"
-      >
-        <span
-          className="text-[12px] uppercase tracking-[0.35em]
-      font-montserrat group-hover:tracking-[0.5em]
-      transition-all duration-500"
+      <p className="mt-14">
+        <Link
+          href="/all-projects"
+          className="text-accent underline underline-offset-4 hover:text-foreground"
         >
-          Toolkit
-        </span>
-
-        <span className="relative h-12 w-px overflow-hidden bg-neutral-lighter/20">
-          <span
-            className="absolute inset-x-0 top-0 h-1/2 bg-accent
-        animate-scroll-line"
-          />
-        </span>
-
-        <span
-          className="text-xs opacity-0 -mt-2 group-hover:opacity-100
-      group-hover:translate-y-1 transition-all duration-300"
-        >
-          ↓
-        </span>
-      </a>
+          All projects
+        </Link>
+      </p>
 
       <ProjectModal
         project={selectedProject}
